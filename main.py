@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from typing import Optional
 
@@ -9,25 +9,6 @@ lista_clientes = []
 lista_facturas = []
 lista_transacciones = []
 
-
-class Cliente(BaseModel):
-    id: int
-    nombre: str
-    descripcion: Optional[str] = None
-
-
-class Factura(BaseModel):
-    id: int
-    fecha: str
-    valor_total: float
-    cliente: str
-
-
-class Transaccion(BaseModel):
-    id: int
-    vr_unitario: float
-    cantidad: int
-    factura_id: int
 
 
 @app.get("/clientes")
